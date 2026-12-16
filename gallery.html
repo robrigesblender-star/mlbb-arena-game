@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#090d1c">
+<title>MLBB ARENA — Галерея героинь</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+<style>
+:root{color-scheme:dark;--gold:#f7d58a;--ice:#8deaff;--muted:#aebbd1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 22%,#273b65 0,#111a32 42%,#080c19 100%);color:#f7f5f1;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(100%,760px);margin:auto;padding:18px 16px 30px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:1000;letter-spacing:1.5px;font-size:clamp(20px,5vw,27px);text-shadow:0 0 22px #65cfff55}.logo span{color:var(--gold)}
+.tag{border:1px solid #8deaff55;background:#8deaff12;color:#bcefff;border-radius:30px;padding:7px 11px;font-size:10px;letter-spacing:1.3px}
+h1{font-size:clamp(25px,7vw,39px);margin:24px 0 5px;letter-spacing:-.8px}
+.sub{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px}
+.stage{position:relative;border:1px solid #b8dcff45;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#3c5278 0,#1b2a49 48%,#10182b 100%);box-shadow:0 22px 65px #0009,inset 0 0 55px #8bdfff12}
+.stage:before{content:"";position:absolute;inset:10% 12%;border:1px solid #d4e7ff16;border-radius:50%;transform:perspective(400px) rotateX(72deg);box-shadow:0 0 35px #9beaff22;pointer-events:none}
+model-viewer{position:relative;display:block;width:100%;height:min(66vh,590px);min-height:390px;background:transparent;--poster-color:transparent;--progress-bar-color:#f5d68e;--progress-mask:#17233b}
+model-viewer::part(default-progress-bar){height:3px}
+.loading{position:absolute;inset:auto 0 18px;text-align:center;color:#d9e9ff88;font-size:11px;pointer-events:none;letter-spacing:1px}
+.nameplate{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 17px;background:linear-gradient(90deg,#0c1425ee,#172746ee);border-top:1px solid #c2e4ff22}
+.name{font-weight:850;font-size:18px}.role{font-size:10px;letter-spacing:1.5px;color:var(--gold);margin-top:3px}
+.rarity{border:1px solid #f7d58a77;border-radius:30px;padding:6px 10px;color:var(--gold);font-size:10px;white-space:nowrap}
+.controls{display:flex;gap:9px;margin:13px 0 18px}
+button{flex:1;border:1px solid #8ecfff55;background:linear-gradient(145deg,#233b60,#14233d);color:#f5f7ff;border-radius:13px;padding:13px 9px;font-weight:700;font-size:12px}
+button:active{transform:scale(.98)}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info article{background:#ffffff09;border:1px solid #c2e4ff20;border-radius:15px;padding:13px}
+.info b{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;margin-bottom:5px}
+.info p{margin:0;color:#c3cde0;font-size:12px;line-height:1.5}
+.note{margin:15px 2px 0;color:#8290aa;font-size:10px;line-height:1.5}
+.back{display:block;margin:18px auto 0;text-align:center;color:#c5eaff;text-decoration:none;font-size:12px}
+@media(max-width:420px){main{padding:14px 12px 24px}.stage{border-radius:19px}model-viewer{height:57vh;min-height:350px}.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">MLBB <span>ARENA</span></div><div class="tag">3D HERO GALLERY</div></header>
+<h1>Галерея героинь</h1>
+<p class="sub">Первый 3D-просмотр персонажа. Проводи пальцем, чтобы вращать модель, и используй жест двумя пальцами для приближения.</p>
+<section class="stage">
+<model-viewer id="hero" src="https://cdn.mint.gg/owned-artifacts/5c214b432614c1c2c1df79ade22e17d99558fe7bb9cc40af5b1ac72cc68d4f5e" alt="Фэнтезийная воительница в серебряных доспехах с мечом и щитом" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1.1" exposure="1.05" environment-image="neutral" camera-orbit="0deg 75deg 3.1m" min-camera-orbit="auto 35deg 2m" max-camera-orbit="auto 100deg 5m" interaction-prompt="none">
+<div slot="progress-bar"></div>
+</model-viewer>
+<div class="loading" id="loading">ЗАГРУЗКА 3D-ПЕРСОНАЖА…</div>
+<div class="nameplate"><div><div class="name">ЭЛИРИЯ</div><div class="role">ВОИТЕЛЬНИЦА • ПЕРВЫЙ ОБРАЗ</div></div><div class="rarity">★ ЭПИЧЕСКАЯ</div></div>
+</section>
+<div class="controls">
+<button id="spin">⏸ Пауза вращения</button>
+<button id="reset">↻ Сбросить ракурс</button>
+</div>
+<section class="info">
+<article><b>3D-МОДЕЛЬ</b><p>Настоящая объёмная модель: её можно вращать и рассматривать под разными углами.</p></article>
+<article><b>ЧТО ДАЛЬШЕ</b><p>Создадим собственных героинь MLBB ARENA, новые костюмы, анимации и боевые способности.</p></article>
+</section>
+<p class="note">Это первый технический образец галереи, а не финальная героиня игры. Эта модель пока статичная: анимации и индивидуальный дизайн будут добавлены отдельно.</p>
+<a class="back" href="./">← Вернуться к игровой демоверсии</a>
+</main>
+<script>
+const viewer=document.getElementById('hero');
+const spin=document.getElementById('spin');
+const loading=document.getElementById('loading');
+let rotating=true;
+viewer.addEventListener('load',()=>loading.style.display='none');
+viewer.addEventListener('error',()=>{loading.textContent='Не удалось загрузить 3D-модель. Проверь подключение к интернету.';});
+spin.addEventListener('click',()=>{rotating=!rotating;viewer.autoRotate=rotating;spin.textContent=rotating?'⏸ Пауза вращения':'▶ Включить вращение';});
+document.getElementById('reset').addEventListener('click',()=>{viewer.cameraOrbit='0deg 75deg 3.1m';viewer.fieldOfView='30deg';viewer.autoRotate=rotating;});
+</script>
+</body>
+</html>
