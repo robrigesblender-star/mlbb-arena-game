@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10182b">
+<title>Кристалл — защита арены</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd36a;--cyan:#71e7ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 15%,#253b59,#10182b 68%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f5f7ff;min-height:100vh;display:flex;justify-content:center}
+main{width:min(100%,620px);padding:14px 14px 22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font-size:20px;margin:0;letter-spacing:.4px}
+.tag{font-size:11px;color:#b6c7df;border:1px solid #50627d;border-radius:20px;padding:5px 9px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat{background:#ffffff0d;border:1px solid #ffffff18;border-radius:12px;padding:8px;text-align:center}
+.stat small{display:block;color:#aebdd2;font-size:11px}.stat b{font-size:17px}
+#health{color:#8ff0bd}#wave{color:var(--gold)}#score{color:var(--cyan)}
+.arena-wrap{position:relative;border:1px solid #607b9b66;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0007;background:#101e2d}
+canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:manipulation}
+.hint{font-size:12px;color:#c3d0e2;text-align:center;margin:10px 4px 12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:0;border-radius:13px;padding:13px 10px;font-weight:750;font-size:14px;color:#10182b;background:linear-gradient(135deg,#ffe39a,#e9a83f);box-shadow:0 4px 0 #98622a;touch-action:manipulation}
+button.secondary{background:linear-gradient(135deg,#9ceeff,#4d9fc7);box-shadow:0 4px 0 #28617e}
+button:disabled{opacity:.45}
+#message{min-height:22px;text-align:center;color:#ffe5a6;font-size:13px;margin-top:13px}
+footer{text-align:center;color:#8193ad;font-size:10px;margin-top:13px}
+</style>
+</head>
+<body>
+<main>
+<header><h1>💎 ЗАЩИТА КРИСТАЛЛА</h1><span class="tag">ПЕРВАЯ ДЕМО-ВЕРСИЯ</span></header>
+<section class="stats">
+<div class="stat"><small>КРИСТАЛЛ</small><b id="health">100%</b></div>
+<div class="stat"><small>ВОЛНА</small><b id="wave">1</b></div>
+<div class="stat"><small>ОЧКИ</small><b id="score">0</b></div>
+</section>
+<div class="arena-wrap"><canvas id="game" width="600" height="600" aria-label="Игровая арена"></canvas></div>
+<p class="hint">Нажимай на монстров на поле, чтобы атаковать. Защити кристалл в центре!</p>
+<section class="controls">
+<button id="blast">⚡ УДАР МОЛНИИ</button>
+<button id="heal" class="secondary">💚 ПОЧИНИТЬ КРИСТАЛЛ · 30</button>
+</section>
+<div id="message">Монстры приближаются… приготовься!</div>
+<footer>Оригинальная игровая демо-версия · проект сообщества</footer>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+const healthEl=document.getElementById('health'),waveEl=document.getElementById('wave'),scoreEl=document.getElementById('score'),message=document.getElementById('message');
+const blastBtn=document.getElementById('blast'),healBtn=document.getElementById('heal');
+const cx=300,cy=300;
+let hp=100,wave=1,score=0,kills=0,coins=0,monsters=[],particles=[],last=0,spawn=0,over=false,flash=0;
+const rand=(a,b)=>a+Math.random()*(b-a);
+function spawnMonster(){const a=rand(0,Math.PI*2),r=rand(275,310);monsters.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,hp:wave>2?2:1,max:wave>2?2:1,speed:rand(19,27)+wave*1.5,r:rand(13,17),hit:0});}
+function burst(x,y,color,n=9){for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),s=rand(35,125);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.25,.6),color});}}
+function update(dt){if(over)return;spawn-=dt;if(spawn<=0&&monsters.length<5+wave){spawn=Math.max(.38,1.25-wave*.06);spawnMonster();}
+for(let i=monsters.length-1;i>=0;i--){const m=monsters[i];const dx=cx-m.x,dy=cy-m.y,d=Math.hypot(dx,dy)||1;m.x+=dx/d*m.speed*dt;m.y+=dy/d*m.speed*dt;m.hit=Math.max(0,m.hit-dt);if(d<42){hp=Math.max(0,hp-12);burst(cx+rand(-12,12),cy+rand(-12,12),'#ff657e',8);monsters.splice(i,1);flash=.18;updateStats();if(hp<=0){over=true;message.textContent='Кристалл разрушен! Нажми «Начать заново».';showRestart();}}}
+for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
+if(kills>=wave*8){wave++;kills=0;message.textContent='Волна '+wave+'! Монстры стали сильнее.';updateStats();}
+flash=Math.max(0,flash-dt);
+}
+function draw(){ctx.clearRect(0,0,600,600);const g=ctx.createRadialGradient(cx,cy,35,cx,cy,330);g.addColorStop(0,'#28465a');g.addColorStop(1,'#101c2b');ctx.fillStyle=g;ctx.fillRect(0,0,600,600);
+ctx.strokeStyle='#83b8ca20';ctx.lineWidth=2;for(let r=90;r<300;r+=55){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();}
+for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillStyle='#7eb6c51c';ctx.beginPath();ctx.arc(cx+Math.cos(a)*245,cy+Math.sin(a)*245,22,0,Math.PI*2);ctx.fill();}
+ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/4);ctx.shadowColor='#55ddff';ctx.shadowBlur=30;ctx.fillStyle='#63dff5';ctx.fillRect(-23,-23,46,46);ctx.shadowBlur=0;ctx.fillStyle='#d8fbff';ctx.fillRect(-11,-11,22,22);ctx.restore();
+ctx.strokeStyle='#8df1ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,39,-Math.PI/2,-Math.PI/2+Math.PI*2*hp/100);ctx.stroke();
+for(const m of monsters){ctx.fillStyle='#ff647d';ctx.shadowColor='#ff526e';ctx.shadowBlur=15;ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#421b32';ctx.beginPath();ctx.arc(m.x-4,m.y-2,2,0,7);ctx.arc(m.x+4,m.y-2,2,0,7);ctx.fill();ctx.fillStyle='#301e32';ctx.fillRect(m.x-15,m.y-m.r-9,30,4);ctx.fillStyle='#ffb0b9';ctx.fillRect(m.x-15,m.y-m.r-9,30*m.hp/m.max,4);}
+for(const p of particles){ctx.globalAlpha=Math.max(0,p.life*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill();ctx.globalAlpha=1;}
+if(flash){ctx.fillStyle='#ff526e22';ctx.fillRect(0,0,600,600);}
+if(over){ctx.fillStyle='#07111dcc';ctx.fillRect(0,0,600,600);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 34px system-ui';ctx.fillText('КРИСТАЛЛ РАЗРУШЕН',300,275);ctx.font='18px system-ui';ctx.fillText('Очки: '+score,300,312);}
+}
+function updateStats(){healthEl.textContent=hp+'%';waveEl.textContent=wave;scoreEl.textContent=score;}
+function attack(x,y){if(over)return;let best=-1,bd=42;monsters.forEach((m,i)=>{const d=Math.hypot(m.x-x,m.y-y);if(d<bd){bd=d;best=i;}});if(best>=0){const m=monsters[best];m.hp--;m.hit=.12;burst(m.x,m.y,'#ffe18a',5);if(m.hp<=0){burst(m.x,m.y,'#ff8b9c',13);monsters.splice(best,1);score+=10;coins+=10;kills++;message.textContent='Отлично! +10 очков';updateStats();}}}
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();attack((e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height);});
+blastBtn.onclick=()=>{if(over)return;if(coins<20){message.textContent='Нужно 20 монет. Уничтожай монстров!';return;}coins-=20;monsters.splice(0).forEach(m=>{burst(m.x,m.y,'#8eeaff',12);score+=10;kills++;});message.textContent='Молния очистила арену!';updateStats();};
+healBtn.onclick=()=>{if(over)return;if(coins<30){message.textContent='Нужно 30 монет. Уничтожай монстров!';return;}if(hp===100){message.textContent='Кристалл и так целый!';return;}coins-=30;hp=Math.min(100,hp+30);updateStats();message.textContent='Кристалл восстановлен!';};
+function showRestart(){const b=document.createElement('button');b.textContent='↻ НАЧАТЬ ЗАНОВО';b.style.marginTop='8px';b.onclick=()=>{hp=100;wave=1;score=0;kills=0;coins=0;monsters=[];particles=[];over=false;spawn=0;updateStats();message.textContent='Новая попытка! Защити кристалл.';b.remove();};message.appendChild(document.createElement('br'));message.appendChild(b);}
+function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(frame);}
+updateStats();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
