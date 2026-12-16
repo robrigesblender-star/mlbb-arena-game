@@ -93,7 +93,7 @@ for(let i=0;i<11;i++){let yy=290+i*13;x.strokeStyle='#e2d1a055';x.lineWidth=2;x.
 for(let i=0;i<12;i++){let a=i*Math.PI/6;let px=360+Math.cos(a)*300,py=360+Math.sin(a)*300;drawTree(px,py,rnd(.75,1.15));}
 drawRuins(92,115);drawRuins(625,115);drawRuins(90,606);drawRuins(630,606);
 for(let i=0;i<8;i++){let a=i*Math.PI/4;let px=360+Math.cos(a)*205,py=360+Math.sin(a)*205;ellipse(px,py,24,9,'#101f2788');x.strokeStyle='#b7d3c055';x.lineWidth=3;x.beginPath();x.arc(px,py,17,0,Math.PI*2);x.stroke();}
-for(let i=0;i<36;i++){let a=i*2.4,r=rand(90,315),px=360+Math.cos(a)*r,py=360+Math.sin(a)*r;ellipse(px,py,2,3,'#d3df9a55');}
+for(let i=0;i<36;i++){let a=i*2.4,r=rnd(90,315),px=360+Math.cos(a)*r,py=360+Math.sin(a)*r;ellipse(px,py,2,3,'#d3df9a55');}
 }
 function drawCrystal(){
 x.save();x.translate(cx,cy);x.rotate(clock*.25);ellipse(0,24,48,17,'#07151e88');x.shadowColor='#64eaff';x.shadowBlur=35;
