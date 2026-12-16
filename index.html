@@ -4,81 +4,150 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10182b">
-<title>Кристалл — защита арены</title>
+<title>MLBB ARENA — Защита кристалла</title>
 <style>
-:root{color-scheme:dark;--gold:#ffd36a;--cyan:#71e7ff}
+:root{color-scheme:dark;--gold:#ffd77c;--ice:#8beaff;--panel:#101c2ddd}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 15%,#253b59,#10182b 68%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f5f7ff;min-height:100vh;display:flex;justify-content:center}
-main{width:min(100%,620px);padding:14px 14px 22px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-h1{font-size:20px;margin:0;letter-spacing:.4px}
-.tag{font-size:11px;color:#b6c7df;border:1px solid #50627d;border-radius:20px;padding:5px 9px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-.stat{background:#ffffff0d;border:1px solid #ffffff18;border-radius:12px;padding:8px;text-align:center}
-.stat small{display:block;color:#aebdd2;font-size:11px}.stat b{font-size:17px}
-#health{color:#8ff0bd}#wave{color:var(--gold)}#score{color:var(--cyan)}
-.arena-wrap{position:relative;border:1px solid #607b9b66;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #0007;background:#101e2d}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#38577a 0,#172a42 42%,#0b1424 100%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#f8f5ed;display:flex;justify-content:center}
+main{width:min(100%,680px);padding:14px 13px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px}
+.brand{font-size:clamp(19px,5vw,25px);font-weight:1000;letter-spacing:1.4px;text-shadow:0 3px 15px #54cfff66}
+.brand span{color:var(--gold)}
+.pill{font-size:10px;letter-spacing:1px;color:#d9e9ff;border:1px solid #a6d8ff55;border-radius:30px;padding:6px 10px;background:#ffffff0c}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}
+.stat{background:linear-gradient(145deg,#213c55dd,#102237dd);border:1px solid #b4dfff35;border-radius:13px;padding:8px 5px;text-align:center;box-shadow:inset 0 1px #ffffff12}
+.stat small{display:block;color:#b5c9d8;font-size:9px;letter-spacing:1px}.stat b{font-size:17px;color:#fff1c5}
+#health{color:#9affc4}#wave{color:#ffd77c}#score{color:#8beaff}#coins{color:#ffdc85}
+.arena{position:relative;overflow:hidden;border-radius:20px;border:1px solid #a4ddff66;background:#142b35;box-shadow:0 18px 50px #0009,0 0 24px #57cfff20}
 canvas{display:block;width:100%;aspect-ratio:1/1;touch-action:manipulation}
-.hint{font-size:12px;color:#c3d0e2;text-align:center;margin:10px 4px 12px}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-button{border:0;border-radius:13px;padding:13px 10px;font-weight:750;font-size:14px;color:#10182b;background:linear-gradient(135deg,#ffe39a,#e9a83f);box-shadow:0 4px 0 #98622a;touch-action:manipulation}
-button.secondary{background:linear-gradient(135deg,#9ceeff,#4d9fc7);box-shadow:0 4px 0 #28617e}
-button:disabled{opacity:.45}
-#message{min-height:22px;text-align:center;color:#ffe5a6;font-size:13px;margin-top:13px}
-footer{text-align:center;color:#8193ad;font-size:10px;margin-top:13px}
+.hud{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 3px 2px}
+.hint{font-size:11px;color:#c6d9e7;line-height:1.35}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+button{font:800 13px system-ui;border:1px solid #fff5;border-radius:13px;padding:13px 8px;color:#1b2633;background:linear-gradient(145deg,#ffe9a9,#d99a3e);box-shadow:0 4px 0 #865521;cursor:pointer;touch-action:manipulation}
+button.blue{background:linear-gradient(145deg,#b8f5ff,#4ba5ce);box-shadow:0 4px 0 #24617b}
+button:disabled{opacity:.5}
+#message{text-align:center;min-height:22px;color:#ffe6a8;font-size:12px;margin:11px 0 2px}
+footer{text-align:center;color:#8fa9bd;font-size:10px;margin-top:12px}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#071321a8,#071321e8);backdrop-filter:blur(4px);z-index:2}
+.panel{width:min(100%,390px);text-align:center;padding:22px 18px;border:1px solid #d5f2ff55;border-radius:20px;background:linear-gradient(150deg,#213d58ee,#101b30f5);box-shadow:0 20px 50px #0009}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#9feaff;font-weight:900}
+.panel h1{font-size:clamp(29px,8vw,42px);line-height:1;margin:9px 0;color:#fff2c8;text-shadow:0 4px 22px #e7a94b66}
+.panel p{font-size:12px;line-height:1.5;color:#d0deeb;margin:10px 0 15px}
+.hero-card{display:flex;align-items:center;gap:12px;text-align:left;padding:10px;border-radius:14px;background:#ffffff0b;border:1px solid #ffffff20;margin:13px 0}
+.hero-icon{width:68px;height:68px;flex:none;border-radius:12px;background:radial-gradient(circle,#8a70c9,#263654 70%);display:grid;place-items:center;font-size:36px}
+.hero-card b{display:block;color:#ffe7ac;font-size:14px}.hero-card small{color:#c3d2e2;font-size:10px;line-height:1.4}
+.mode{font-size:11px;color:#a9c2d7;margin-top:10px}
+.start{width:100%;font-size:15px;padding:14px}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<header><h1>💎 ЗАЩИТА КРИСТАЛЛА</h1><span class="tag">ПЕРВАЯ ДЕМО-ВЕРСИЯ</span></header>
+<div class="top"><div class="brand">MLBB <span>ARENA</span></div><div class="pill">FANTASY BATTLE</div></div>
 <section class="stats">
 <div class="stat"><small>КРИСТАЛЛ</small><b id="health">100%</b></div>
 <div class="stat"><small>ВОЛНА</small><b id="wave">1</b></div>
 <div class="stat"><small>ОЧКИ</small><b id="score">0</b></div>
+<div class="stat"><small>МОНЕТЫ</small><b id="coins">0</b></div>
 </section>
-<div class="arena-wrap"><canvas id="game" width="600" height="600" aria-label="Игровая арена"></canvas></div>
-<p class="hint">Нажимай на монстров на поле, чтобы атаковать. Защити кристалл в центре!</p>
+<div class="arena">
+<canvas id="game" width="720" height="720" aria-label="Фэнтези-арена"></canvas>
+<div class="overlay" id="intro">
+<div class="panel">
+<div class="eyebrow">ЛЕГЕНДА НАЧИНАЕТСЯ</div>
+<h1>MLBB<br>ARENA</h1>
+<p>Тьма пробуждается. Защити древний кристалл и не дай чудовищам разрушить последнюю крепость.</p>
+<div class="hero-card"><div class="hero-icon">🧝🏻‍♀️</div><div><b>ЛИРА · ХРАНИТЕЛЬНИЦА</b><small>Маг света · изящная, быстрая и опасная. Её магия остановит любую тьму.</small></div></div>
+<button class="start" id="start">⚔ ИГРАТЬ</button>
+<div class="mode">ЗАЩИТА КРИСТАЛЛА · РЕЖИМ ДЕМО</div>
+</div></div>
+<div class="overlay hidden" id="gameover"><div class="panel"><div class="eyebrow">КРЕПОСТЬ ПАЛА</div><h1>ПОРАЖЕНИЕ</h1><p id="result">Кристалл разрушен. Но легенды не сдаются!</p><button class="start" id="again">↻ ПОПРОБОВАТЬ СНОВА</button></div></div>
+</div>
+<div class="hud"><div class="hint">👆 Нажимай на чудовищ, чтобы Лира атаковала их магией.</div><div class="hint">✦ За победы дают монеты</div></div>
 <section class="controls">
-<button id="blast">⚡ УДАР МОЛНИИ</button>
-<button id="heal" class="secondary">💚 ПОЧИНИТЬ КРИСТАЛЛ · 30</button>
+<button id="blast">⚡ ГРОЗОВОЙ УДАР · 20</button>
+<button id="heal" class="blue">💚 ИСЦЕЛЕНИЕ · 30</button>
 </section>
-<div id="message">Монстры приближаются… приготовься!</div>
-<footer>Оригинальная игровая демо-версия · проект сообщества</footer>
+<div id="message">Выбери «Играть», чтобы начать защиту.</div>
+<footer>Оригинальная фэнтези-игра · MLBB ARENA</footer>
 </main>
 <script>
 (()=>{
-const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const healthEl=document.getElementById('health'),waveEl=document.getElementById('wave'),scoreEl=document.getElementById('score'),message=document.getElementById('message');
-const blastBtn=document.getElementById('blast'),healBtn=document.getElementById('heal');
-const cx=300,cy=300;
-let hp=100,wave=1,score=0,kills=0,coins=0,monsters=[],particles=[],last=0,spawn=0,over=false,flash=0;
-const rand=(a,b)=>a+Math.random()*(b-a);
-function spawnMonster(){const a=rand(0,Math.PI*2),r=rand(275,310);monsters.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,hp:wave>2?2:1,max:wave>2?2:1,speed:rand(19,27)+wave*1.5,r:rand(13,17),hit:0});}
-function burst(x,y,color,n=9){for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),s=rand(35,125);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(.25,.6),color});}}
-function update(dt){if(over)return;spawn-=dt;if(spawn<=0&&monsters.length<5+wave){spawn=Math.max(.38,1.25-wave*.06);spawnMonster();}
-for(let i=monsters.length-1;i>=0;i--){const m=monsters[i];const dx=cx-m.x,dy=cy-m.y,d=Math.hypot(dx,dy)||1;m.x+=dx/d*m.speed*dt;m.y+=dy/d*m.speed*dt;m.hit=Math.max(0,m.hit-dt);if(d<42){hp=Math.max(0,hp-12);burst(cx+rand(-12,12),cy+rand(-12,12),'#ff657e',8);monsters.splice(i,1);flash=.18;updateStats();if(hp<=0){over=true;message.textContent='Кристалл разрушен! Нажми «Начать заново».';showRestart();}}}
-for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.96;p.vy*=.96;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
-if(kills>=wave*8){wave++;kills=0;message.textContent='Волна '+wave+'! Монстры стали сильнее.';updateStats();}
-flash=Math.max(0,flash-dt);
+const c=document.getElementById('game'),x=c.getContext('2d'),$=id=>document.getElementById(id);
+const hpEl=$('health'),waveEl=$('wave'),scoreEl=$('score'),coinEl=$('coins'),msg=$('message');
+const cx=360,cy=360;
+let hp=100,wave=1,score=0,coins=0,kills=0,monsters=[],particles=[],bolts=[],last=0,spawn=0,over=true,started=false,shake=0,clock=0;
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function stats(){hpEl.textContent=hp+'%';waveEl.textContent=wave;scoreEl.textContent=score;coinEl.textContent=coins;}
+function path(points,fill,stroke){x.beginPath();x.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)x.lineTo(points[i][0],points[i][1]);x.closePath();if(fill){x.fillStyle=fill;x.fill();}if(stroke){x.strokeStyle=stroke;x.lineWidth=3;x.stroke();}}
+function ellipse(a,b,rx,ry,color){x.fillStyle=color;x.beginPath();x.ellipse(a,b,rx,ry,0,0,Math.PI*2);x.fill();}
+function drawTree(a,b,s=1){x.save();x.translate(a,b);x.scale(s,s);ellipse(0,15,20,9,'#091c1c88');path([[-5,10],[0,-18],[7,10]],'#76533b');for(let i=0;i<3;i++){x.fillStyle=['#1b5949','#24745a','#328263'][i];x.beginPath();x.arc(0,-18-i*12,17-i*2,0,Math.PI*2);x.fill();}x.restore();}
+function drawRuins(a,b){x.save();x.translate(a,b);ellipse(0,12,30,10,'#071a20aa');path([[-19,10],[-15,-35],[15,-35],[20,10]],'#697b76','#a9b9a7');path([[-22,-34],[-12,-47],[14,-47],[22,-34]],'#b1b8a1');x.fillStyle='#253d42';x.fillRect(-7,-26,14,36);x.restore();}
+function drawArena(){
+const g=x.createLinearGradient(0,0,720,720);g.addColorStop(0,'#39785d');g.addColorStop(.55,'#245943');g.addColorStop(1,'#173d3c');x.fillStyle=g;x.fillRect(0,0,720,720);
+for(let i=0;i<170;i++){let a=(i*137.5)%720,b=(i*83.7)%720;ellipse(a,b,1.5,2,['#b3c87922','#d5dc9b25','#071c1722'][i%3]);}
+path([[0,255],[155,220],[290,292],[430,292],[565,220],[720,255],[720,465],[560,500],[430,428],[290,428],[155,500],[0,465]],'#9a8b68');
+path([[0,278],[160,244],[292,315],[428,315],[560,244],[720,278],[720,442],[560,476],[428,405],[292,405],[160,476],[0,442]],'#c4ad7d');
+path([[0,298],[165,267],[295,337],[425,337],[555,267],[720,298],[720,422],[555,453],[425,383],[295,383],[165,453],[0,422]],'#887e62');
+for(let i=0;i<11;i++){let yy=290+i*13;x.strokeStyle='#e2d1a055';x.lineWidth=2;x.beginPath();x.moveTo(0,yy);x.lineTo(720,yy);x.stroke();}
+for(let i=0;i<12;i++){let a=i*Math.PI/6;let px=360+Math.cos(a)*300,py=360+Math.sin(a)*300;drawTree(px,py,rnd(.75,1.15));}
+drawRuins(92,115);drawRuins(625,115);drawRuins(90,606);drawRuins(630,606);
+for(let i=0;i<8;i++){let a=i*Math.PI/4;let px=360+Math.cos(a)*205,py=360+Math.sin(a)*205;ellipse(px,py,24,9,'#101f2788');x.strokeStyle='#b7d3c055';x.lineWidth=3;x.beginPath();x.arc(px,py,17,0,Math.PI*2);x.stroke();}
+for(let i=0;i<36;i++){let a=i*2.4,r=rand(90,315),px=360+Math.cos(a)*r,py=360+Math.sin(a)*r;ellipse(px,py,2,3,'#d3df9a55');}
 }
-function draw(){ctx.clearRect(0,0,600,600);const g=ctx.createRadialGradient(cx,cy,35,cx,cy,330);g.addColorStop(0,'#28465a');g.addColorStop(1,'#101c2b');ctx.fillStyle=g;ctx.fillRect(0,0,600,600);
-ctx.strokeStyle='#83b8ca20';ctx.lineWidth=2;for(let r=90;r<300;r+=55){ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();}
-for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.fillStyle='#7eb6c51c';ctx.beginPath();ctx.arc(cx+Math.cos(a)*245,cy+Math.sin(a)*245,22,0,Math.PI*2);ctx.fill();}
-ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.PI/4);ctx.shadowColor='#55ddff';ctx.shadowBlur=30;ctx.fillStyle='#63dff5';ctx.fillRect(-23,-23,46,46);ctx.shadowBlur=0;ctx.fillStyle='#d8fbff';ctx.fillRect(-11,-11,22,22);ctx.restore();
-ctx.strokeStyle='#8df1ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cx,cy,39,-Math.PI/2,-Math.PI/2+Math.PI*2*hp/100);ctx.stroke();
-for(const m of monsters){ctx.fillStyle='#ff647d';ctx.shadowColor='#ff526e';ctx.shadowBlur=15;ctx.beginPath();ctx.arc(m.x,m.y,m.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#421b32';ctx.beginPath();ctx.arc(m.x-4,m.y-2,2,0,7);ctx.arc(m.x+4,m.y-2,2,0,7);ctx.fill();ctx.fillStyle='#301e32';ctx.fillRect(m.x-15,m.y-m.r-9,30,4);ctx.fillStyle='#ffb0b9';ctx.fillRect(m.x-15,m.y-m.r-9,30*m.hp/m.max,4);}
-for(const p of particles){ctx.globalAlpha=Math.max(0,p.life*2);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,7);ctx.fill();ctx.globalAlpha=1;}
-if(flash){ctx.fillStyle='#ff526e22';ctx.fillRect(0,0,600,600);}
-if(over){ctx.fillStyle='#07111dcc';ctx.fillRect(0,0,600,600);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 34px system-ui';ctx.fillText('КРИСТАЛЛ РАЗРУШЕН',300,275);ctx.font='18px system-ui';ctx.fillText('Очки: '+score,300,312);}
+function drawCrystal(){
+x.save();x.translate(cx,cy);x.rotate(clock*.25);ellipse(0,24,48,17,'#07151e88');x.shadowColor='#64eaff';x.shadowBlur=35;
+path([[0,-54],[28,-12],[20,34],[0,48],[-20,34],[-28,-12]],'#43c8e8','#d4fbff');path([[0,-54],[0,48],[20,34],[28,-12]],'#b7f7ff');x.shadowBlur=0;
+path([[-8,-12],[0,-35],[9,-10],[0,18]],'#ffffffaa');x.restore();
+x.strokeStyle='#b2f7ff';x.lineWidth=5;x.beginPath();x.arc(cx,cy,60,-Math.PI/2,-Math.PI/2+Math.PI*2*hp/100);x.stroke();
 }
-function updateStats(){healthEl.textContent=hp+'%';waveEl.textContent=wave;scoreEl.textContent=score;}
-function attack(x,y){if(over)return;let best=-1,bd=42;monsters.forEach((m,i)=>{const d=Math.hypot(m.x-x,m.y-y);if(d<bd){bd=d;best=i;}});if(best>=0){const m=monsters[best];m.hp--;m.hit=.12;burst(m.x,m.y,'#ffe18a',5);if(m.hp<=0){burst(m.x,m.y,'#ff8b9c',13);monsters.splice(best,1);score+=10;coins+=10;kills++;message.textContent='Отлично! +10 очков';updateStats();}}}
-canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();attack((e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height);});
-blastBtn.onclick=()=>{if(over)return;if(coins<20){message.textContent='Нужно 20 монет. Уничтожай монстров!';return;}coins-=20;monsters.splice(0).forEach(m=>{burst(m.x,m.y,'#8eeaff',12);score+=10;kills++;});message.textContent='Молния очистила арену!';updateStats();};
-healBtn.onclick=()=>{if(over)return;if(coins<30){message.textContent='Нужно 30 монет. Уничтожай монстров!';return;}if(hp===100){message.textContent='Кристалл и так целый!';return;}coins-=30;hp=Math.min(100,hp+30);updateStats();message.textContent='Кристалл восстановлен!';};
-function showRestart(){const b=document.createElement('button');b.textContent='↻ НАЧАТЬ ЗАНОВО';b.style.marginTop='8px';b.onclick=()=>{hp=100;wave=1;score=0;kills=0;coins=0;monsters=[];particles=[];over=false;spawn=0;updateStats();message.textContent='Новая попытка! Защити кристалл.';b.remove();};message.appendChild(document.createElement('br'));message.appendChild(b);}
-function frame(t){const dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(frame);}
-updateStats();requestAnimationFrame(frame);
+function drawHero(){
+x.save();x.translate(360,485);ellipse(0,25,32,10,'#08191f99');
+x.shadowColor='#d6a6ff';x.shadowBlur=18;path([[-23,5],[-15,-24],[0,-39],[15,-24],[23,5],[0,18]],'#7653a7','#d9b8ff');x.shadowBlur=0;
+path([[-15,-19],[-10,-45],[0,-53],[10,-45],[15,-19],[0,-8]],'#f0c5a8','#ffe1c9');
+ellipse(0,-52,13,16,'#f2c7ae');x.fillStyle='#f2c7ae';x.beginPath();x.arc(0,-53,13,Math.PI,Math.PI*2);x.fill();
+path([[-13,-54],[-16,-71],[-5,-66],[5,-75],[16,-62],[13,-42],[8,-52],[0,-58],[-8,-47]],'#39234f','#8e5db3');
+path([[-18,-24],[-28,12],[-16,24],[0,12],[-4,-20]],'#a84f9e');path([[18,-24],[28,12],[16,24],[0,12],[4,-20]],'#d36bb5');
+path([[-11,-23],[0,-9],[11,-23],[17,13],[0,20],[-17,13]],'#e6d5ff','#fff0ff');path([[-6,-13],[0,-4],[6,-13],[0,5]],'#69dfff');
+x.strokeStyle='#e5c9ff';x.lineWidth=5;x.beginPath();x.moveTo(22,-17);x.lineTo(43,-66);x.stroke();x.shadowColor='#8cecff';x.shadowBlur=18;ellipse(45,-72,8,12,'#9df4ff');x.shadowBlur=0;
+x.restore();
+}
+function drawMonster(m){
+x.save();x.translate(m.x,m.y);let scale=m.kind===2?1.3:m.kind===1?1.1:1;x.scale(scale,scale);ellipse(0,15,21,8,'#08171bbb');
+let body=m.kind===2?'#4b283f':m.kind===1?'#5b473e':'#374b46',glow=m.kind===2?'#ff4f79':m.kind===1?'#ff9a4b':'#9eff7b';
+x.shadowColor=glow;x.shadowBlur=17;path([[-17,8],[-22,-8],[-13,-22],[0,-27],[14,-20],[22,-5],[15,11],[0,17]],body,'#bd9b84');x.shadowBlur=0;
+path([[-13,-18],[-24,-35],[-7,-26]],body);path([[13,-18],[24,-35],[7,-26]],body);
+ellipse(-7,-7,4,5,glow);ellipse(8,-7,4,5,glow);ellipse(0,5,7,3,'#170f1c');
+x.strokeStyle='#f7c4a2';x.lineWidth=2;x.beginPath();x.moveTo(-11,12);x.lineTo(-17,25);x.moveTo(11,12);x.lineTo(17,25);x.stroke();
+x.fillStyle='#1a1723';x.fillRect(-17,-43,34,5);x.fillStyle='#ff637b';x.fillRect(-17,-43,34*m.hp/m.max,5);
+x.restore();
+}
+function draw(){
+drawArena();drawCrystal();drawHero();
+for(const m of monsters)drawMonster(m);
+for(const p of particles){x.globalAlpha=clamp(p.life*2,0,1);x.fillStyle=p.color;x.shadowColor=p.color;x.shadowBlur=9;x.beginPath();x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill();x.shadowBlur=0;x.globalAlpha=1;}
+for(const b of bolts){x.strokeStyle='#a9f6ff';x.lineWidth=4;x.shadowColor='#6deaff';x.shadowBlur=18;x.beginPath();x.moveTo(b.x,b.y);x.lineTo(b.tx,b.ty);x.stroke();x.shadowBlur=0;}
+if(shake>0){x.fillStyle='#ff405522';x.fillRect(0,0,720,720);}
+}
+function burst(a,b,color,n=12){for(let i=0;i<n;i++){let ang=rnd(0,Math.PI*2),s=rnd(35,160);particles.push({x:a,y:b,vx:Math.cos(ang)*s,vy:Math.sin(ang)*s,life:rnd(.25,.7),r:rnd(2,5),color});}}
+function spawnMonster(){let a=rnd(0,Math.PI*2),r=rnd(320,350),kind=Math.random()<.17?2:Math.random()<.4?1:0,max=kind===2?4+Math.floor(wave/2):kind===1?2+Math.floor(wave/3):1+Math.floor(wave/4);monsters.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,hp:max,max,speed:rnd(17,24)+wave*1.15+(kind===2?-4:0),kind,r:14});}
+function update(dt){
+clock+=dt;if(over||!started)return;
+spawn-=dt;if(spawn<=0&&monsters.length<Math.min(15,5+wave)){spawn=Math.max(.35,1.15-wave*.045);spawnMonster();}
+for(let i=monsters.length-1;i>=0;i--){let m=monsters[i],dx=cx-m.x,dy=cy-m.y,d=Math.hypot(dx,dy)||1;m.x+=dx/d*m.speed*dt;m.y+=dy/d*m.speed*dt;if(d<67){hp=Math.max(0,hp-(m.kind===2?18:12));burst(cx+rnd(-15,15),cy+rnd(-15,15),'#ff647c',12);monsters.splice(i,1);shake=.22;stats();if(hp<=0){over=true;$('result').textContent='Ты продержалась до волны '+wave+' и набрала '+score+' очков.';$('gameover').classList.remove('hidden');}}}
+for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;p.life-=dt;if(p.life<=0)particles.splice(i,1);}
+for(let i=bolts.length-1;i>=0;i--){bolts[i].life-=dt;if(bolts[i].life<=0)bolts.splice(i,1);}
+if(kills>=wave*7){wave++;kills=0;msg.textContent='ВОЛНА '+wave+'! Из тьмы вышли более опасные чудовища.';stats();}
+shake=Math.max(0,shake-dt);
+}
+function attack(px,py){if(over||!started)return;let idx=-1,best=49;monsters.forEach((m,i)=>{let d=Math.hypot(m.x-px,m.y-py);if(d<best){best=d;idx=i;}});if(idx<0){msg.textContent='Чуть ближе к чудовищу — попробуй ещё!';return;}let m=monsters[idx];burst(m.x,m.y,'#a9edff',7);bolts.push({x:360,y:485,tx:m.x,ty:m.y,life:.13});m.hp--;if(m.hp<=0){burst(m.x,m.y,m.kind===2?'#ff527c':'#ffd47b',19);monsters.splice(idx,1);score+=m.kind===2?30:m.kind===1?20:10;coins+=m.kind===2?20:m.kind===1?15:10;kills++;msg.textContent='Чудовище повержено! Награда получена.';stats();}}
+c.addEventListener('pointerdown',e=>{let r=c.getBoundingClientRect();attack((e.clientX-r.left)*720/r.width,(e.clientY-r.top)*720/r.height);});
+$('blast').onclick=()=>{if(over||!started)return;if(coins<20){msg.textContent='Не хватает монет: нужно 20.';return;}coins-=20;monsters.forEach(m=>burst(m.x,m.y,'#8defff',12));score+=monsters.reduce((s,m)=>s+(m.kind===2?30:m.kind===1?20:10),0);kills+=monsters.length;monsters=[];bolts.push({x:360,y:20,tx:360,ty:360,life:.25});msg.textContent='ГРОЗА! Арена очищена молнией.';stats();};
+$('heal').onclick=()=>{if(over||!started)return;if(coins<30){msg.textContent='Не хватает монет: нужно 30.';return;}if(hp===100){msg.textContent='Кристалл уже полностью цел!';return;}coins-=30;hp=Math.min(100,hp+30);burst(360,360,'#83ffca',28);msg.textContent='Свет исцелил кристалл! +30 здоровья.';stats();};
+function reset(){hp=100;wave=1;score=0;coins=0;kills=0;monsters=[];particles=[];bolts=[];spawn=0;over=false;started=true;stats();$('intro').classList.add('hidden');$('gameover').classList.add('hidden');msg.textContent='Лира готова к бою. Защити кристалл!';}
+$('start').onclick=reset;$('again').onclick=reset;
+function frame(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(frame);}
+stats();requestAnimationFrame(frame);
 })();
 </script>
 </body>
