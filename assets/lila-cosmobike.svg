@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+<defs>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff5c9"/><stop offset=".28" stop-color="#e9b85d"/><stop offset=".55" stop-color="#fff0b0"/><stop offset=".8" stop-color="#a96831"/><stop offset="1" stop-color="#fff0c2"/></linearGradient>
+ <linearGradient id="white" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e7d9ff"/><stop offset="1" stop-color="#8b75c7"/></linearGradient>
+ <linearGradient id="pink" x2="1" y2="1"><stop stop-color="#fff1fa"/><stop offset=".45" stop-color="#ff72c9"/><stop offset="1" stop-color="#8a38d5"/></linearGradient>
+ <linearGradient id="hair" x2="1" y2="1"><stop stop-color="#fff5a8"/><stop offset=".25" stop-color="#ff8ccf"/><stop offset=".52" stop-color="#b65aff"/><stop offset=".75" stop-color="#72f6d8"/><stop offset="1" stop-color="#ffcf6d"/></linearGradient>
+ <radialGradient id="core"><stop stop-color="#fff"/><stop offset=".3" stop-color="#ffb4ef"/><stop offset="1" stop-color="#e52cff" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<!-- engine trails -->
+<g filter="url(#glow)" opacity=".9"><path d="M105 326 Q20 280 0 305 Q45 345 5 385 Q75 388 150 355Z" fill="#ff72e8" opacity=".45"/><path d="M130 390 Q45 400 15 450 Q85 435 155 420Z" fill="#61eaff" opacity=".45"/></g>
+<!-- flowing rainbow hair -->
+<path d="M380 155 Q275 20 160 82 Q90 122 180 205 Q80 170 52 235 Q135 300 275 238 Q130 305 175 355 Q275 335 380 245Z" fill="url(#hair)" stroke="#fff1fb" stroke-width="8"/>
+<path d="M360 155 Q250 65 170 105 Q115 145 220 220 M350 185 Q220 145 100 245 M360 205 Q260 270 205 335" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="9"/>
+<!-- rear wing fins -->
+<path d="M220 330 Q95 270 65 310 Q135 365 250 380Z" fill="url(#gold)" stroke="#fff0c4" stroke-width="8"/>
+<path d="M265 365 Q110 385 100 430 Q220 440 320 400Z" fill="url(#pink)" stroke="#ffe3f7" stroke-width="7"/>
+<!-- heroine legs and boots -->
+<path d="M420 265 Q480 280 535 325 L635 342 Q666 354 650 371 Q620 389 560 368 L455 340Z" fill="#f7d7e9" stroke="#d59bcb" stroke-width="9"/>
+<path d="M535 325 L650 342 L685 355 L652 373 L565 366Z" fill="url(#gold)" stroke="#fff0c4" stroke-width="8"/>
+<path d="M405 280 Q455 310 475 375 L560 398 Q583 414 560 430 Q515 439 465 410 L380 350Z" fill="#fff0f6" stroke="#dba3d4" stroke-width="9"/>
+<path d="M468 380 L560 398 L585 415 L552 434 L480 412Z" fill="url(#gold)" stroke="#fff1be" stroke-width="8"/>
+<!-- torso and arms -->
+<path d="M340 175 Q395 145 435 190 L475 275 Q445 315 375 292 L315 240Z" fill="url(#white)" stroke="#fff1ce" stroke-width="9"/>
+<path d="M354 202 Q400 215 444 190 L460 254 Q405 286 355 258Z" fill="url(#pink)" stroke="#fff" stroke-width="5"/>
+<path d="M425 202 Q490 230 545 268 L610 270 Q630 275 621 291 Q603 306 565 292 L480 280 L420 250Z" fill="#f4c6e8" stroke="#fff1ce" stroke-width="8"/>
+<path d="M575 275 L640 268 L656 282 L638 299 L584 294Z" fill="url(#gold)" stroke="#fff" stroke-width="6"/>
+<!-- neck and face -->
+<path d="M330 165 L340 205 L378 210 L374 164Z" fill="#f6c6c8"/>
+<path d="M275 80 Q320 40 370 78 Q411 115 376 177 Q350 215 305 190 Q265 168 260 125Z" fill="#ffd6d8" stroke="#f4b4cb" stroke-width="6"/>
+<path d="M270 128 Q292 95 325 104 Q354 118 370 102 Q360 68 321 66 Q276 72 260 105Z" fill="url(#hair)"/>
+<path d="M350 137 Q370 132 379 145" fill="none" stroke="#a34d7e" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="354" cy="145" rx="9" ry="13" fill="#6c4c91"/><circle cx="357" cy="142" r="4" fill="#fff"/>
+<path d="M370 165 Q386 170 394 160" fill="none" stroke="#bd6689" stroke-width="4" stroke-linecap="round"/>
+<!-- crown -->
+<path d="M270 91 L246 27 L294 62 L320 5 L345 62 L392 28 L375 102Z" fill="url(#gold)" stroke="#fff7d6" stroke-width="8"/>
+<g fill="#79fff1" stroke="#fff" stroke-width="3"><path d="M318 30 l12 18 -12 18 -12 -18Z"/><circle cx="270" cy="68" r="8"/><circle cx="372" cy="68" r="8"/></g>
+<!-- bike chassis -->
+<path d="M210 340 Q330 300 445 320 L600 315 Q710 300 830 330 L860 365 Q750 405 620 390 L450 420 Q300 425 210 380Z" fill="url(#gold)" stroke="#fff3c7" stroke-width="10"/>
+<path d="M270 350 Q430 325 590 350 L760 340 L810 365 L620 380 L440 400 L275 380Z" fill="url(#white)" stroke="#bd8de5" stroke-width="7"/>
+<path d="M560 330 L760 320 L850 345 L780 365 L590 370Z" fill="#fff4dc" stroke="#e7b5ff" stroke-width="8"/>
+<!-- gun barrel / blaster nose -->
+<path d="M650 330 L845 318 L895 340 L895 368 L842 390 L650 375Z" fill="url(#white)" stroke="#fff0c2" stroke-width="9"/>
+<path d="M780 337 L890 337 L900 353 L780 356Z" fill="#4c2b79" stroke="#ffb2f1" stroke-width="6"/>
+<path d="M805 359 L890 359" stroke="#ff4bd8" stroke-width="12" filter="url(#glow)"/>
+<!-- energy core -->
+<circle cx="620" cy="355" r="48" fill="url(#core)" filter="url(#glow)"/><circle cx="620" cy="355" r="24" fill="#ff9eea" stroke="#fff" stroke-width="7"/><circle cx="620" cy="355" r="10" fill="#fff"/>
+<!-- side cannons -->
+<path d="M490 310 L570 280 L610 298 L560 328Z" fill="url(#gold)" stroke="#fff" stroke-width="6"/>
+<path d="M490 400 L570 420 L610 398 L555 380Z" fill="url(#gold)" stroke="#fff" stroke-width="6"/>
+<!-- engine nacelles -->
+<path d="M215 340 L135 318 L100 340 L135 365 L220 372Z" fill="url(#white)" stroke="#fff1c5" stroke-width="8"/>
+<path d="M215 385 L135 405 L100 430 L150 445 L235 410Z" fill="url(#white)" stroke="#fff1c5" stroke-width="8"/>
+<g filter="url(#glow)"><ellipse cx="105" cy="340" rx="42" ry="17" fill="#ff6de5"/><ellipse cx="105" cy="430" rx="42" ry="17" fill="#66eaff"/></g>
+<!-- ornament / jewels -->
+<g fill="#ff71df" stroke="#fff" stroke-width="3"><path d="M480 350 l15 15 -15 15 -15 -15Z"/><path d="M710 350 l12 12 -12 12 -12 -12Z"/></g>
+<path d="M255 365 Q380 330 475 350 M260 390 Q380 415 470 385" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+</svg>
