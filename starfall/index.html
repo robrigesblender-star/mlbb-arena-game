@@ -9,9 +9,9 @@
 #rotate{display:none;position:fixed;z-index:10;inset:0;background:#07091d;place-items:center;text-align:center;font-weight:900}@media(orientation:portrait){#rotate{display:grid}#overlay,.hud,#special,#toast,#bossbar{visibility:hidden}}
 </style></head><body>
 <canvas id="game"></canvas><div id="rotate">↻ ПОВЕРНИ ТЕЛЕФОН ГОРИЗОНТАЛЬНО</div>
-<div class="hud"><div class="plate"><small>STARFALL // PILOT</small><strong id="lives">♥ ♥ ♥</strong><small id="wave">SECTOR 01</small></div><div class="plate right"><small>SCORE</small><strong id="points">000000</strong><small><span id="energy">ENERGY 0/10</span> · <span id="timer">00:00</span></small></div></div>
+<div class="hud"><div class="plate"><small>LILA // COSMO RIDER</small><strong id="lives">♥ ♥ ♥</strong><small id="wave">SECTOR 01</small></div><div class="plate right"><small>SCORE</small><strong id="points">000000</strong><small><span id="energy">ENERGY 0/10</span> · <span id="timer">00:00</span></small></div></div>
 <div id="bossbar"><div id="bossfill"></div></div><div id="toast"></div><button id="special" disabled>✦ NOVA<br>0/10</button>
-<div id="overlay"><div class="panel"><small>DEEP SPACE COMBAT // CLASSIFIED</small><h1>STARFALL<br>ARENA</h1><p>Управляй звездолётом пальцем. Уничтожай астероиды и вражеские корабли, собирай энергию, переживай волны и побеждай боссов.</p><p>Бонусы: ⚡ ускорение оружия · ◈ энергетический щит · ✦ суперудар NOVA</p><button class="start" id="start">НАЧАТЬ МИССИЮ</button></div></div>
+<div id="overlay"><div class="panel"><small>DEEP SPACE COMBAT // CLASSIFIED</small><h1>STARFALL<br>ARENA</h1><p>Управляй Лилой на боевом космобайке пальцем. Бластер стреляет автоматически: уничтожай астероиды и вражеские корабли, собирай энергию и побеждай боссов.</p><p>Бонусы: ⚡ ускорение оружия · ◈ энергетический щит · ✦ суперудар NOVA</p><button class="start" id="start">НАЧАТЬ МИССИЮ</button></div></div>
 <script>
 (()=>{
 const c=document.getElementById('game'),g=c.getContext('2d'),$=id=>document.getElementById(id);
