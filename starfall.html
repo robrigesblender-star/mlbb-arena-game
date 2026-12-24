@@ -41,15 +41,44 @@ let neb=ctx.createRadialGradient(W*.7,H*.35,2,W*.7,H*.35,W*.7);neb.addColorStop(
 for(let s of stars){s.x-=35*s.z*dt;if(s.x<0){s.x=W;s.y=Math.random()*H;}ctx.globalAlpha=s.a*(.7+.3*Math.sin(elapsed*2+s.y));ctx.fillStyle='#d8e8ff';ctx.fillRect(s.x,s.y,1.4*s.z,1.4*s.z);}ctx.globalAlpha=1;
 for(let i=0;i<12;i++){let x=(i*173+elapsed*28)%(W+40)-20,y=(i*97)%H;ctx.fillStyle='#ffb5f433';ctx.beginPath();ctx.ellipse(x,y,rand(2,4),1,0,0,Math.PI*2);ctx.fill();}
 }
-function ship(x,y){ctx.save();ctx.translate(x,y);ctx.shadowColor='#ff83ed';ctx.shadowBlur=24;
-ctx.fillStyle='#f7a5ff';ctx.beginPath();ctx.moveTo(-25,0);ctx.quadraticCurveTo(-12,-27,12,-18);ctx.lineTo(27,0);ctx.lineTo(12,18);ctx.quadraticCurveTo(-12,27,-25,0);ctx.fill();
-ctx.fillStyle='#ffe7a4';ctx.beginPath();ctx.moveTo(-10,-12);ctx.quadraticCurveTo(5,-31,23,-13);ctx.lineTo(14,-3);ctx.fill();ctx.fillStyle='#8ffaff';ctx.beginPath();ctx.ellipse(7,0,11,7,-.2,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#ffb8f7';ctx.beginPath();ctx.moveTo(-17,-8);ctx.lineTo(-42,-21);ctx.lineTo(-30,-2);ctx.lineTo(-43,19);ctx.lineTo(-15,9);ctx.fill();
-ctx.fillStyle='#fff1b5';ctx.beginPath();ctx.arc(-27,0,4,0,Math.PI*2);ctx.fill();ctx.restore();}
-function asteroid(a){let {x,y,r,type,rot}=a;ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.shadowColor=type===2?'#e42bff':'#ff6c23';ctx.shadowBlur=type===2?20:14;
-ctx.fillStyle=type===2?'#24204c':'#292b50';ctx.strokeStyle=type===2?'#e34cff':'#ff8b35';ctx.lineWidth=4;ctx.beginPath();for(let i=0;i<10;i++){let ang=i*Math.PI/5,rr=r*(i%2?.83:1.12);let px=Math.cos(ang)*rr,py=Math.sin(ang)*rr;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.closePath();ctx.fill();ctx.stroke();
-ctx.shadowBlur=0;ctx.fillStyle=type===2?'#db37ff':'#ff5a1e';ctx.beginPath();ctx.moveTo(-r*.55,-r*.1);ctx.lineTo(-r*.1,-r*.55);ctx.lineTo(r*.2,-r*.1);ctx.lineTo(-r*.1,r*.25);ctx.closePath();ctx.fill();
-ctx.fillStyle='#8cdfff';ctx.globalAlpha=.8;ctx.beginPath();ctx.moveTo(r*.15,-r*.2);ctx.lineTo(r*.7,-r*.35);ctx.lineTo(r*.42,0);ctx.fill();ctx.restore();}
+function ship(x,y){
+ctx.save();ctx.translate(x,y);
+const glow=ctx.createRadialGradient(0,0,3,0,0,58);glow.addColorStop(0,'#f7a8ff55');glow.addColorStop(1,'#a52cff00');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,58,0,Math.PI*2);ctx.fill();
+// magical comet trail
+for(let i=0;i<5;i++){ctx.globalAlpha=.28-i*.045;ctx.strokeStyle=['#ffb0f5','#8ceaff','#ffe99d'][i%3];ctx.lineWidth=7-i;ctx.beginPath();ctx.moveTo(-15-i*4,0);ctx.bezierCurveTo(-38-i*9,-22+i*8,-58-i*12,rand(-18,18),-83-i*13,rand(-20,20));ctx.stroke();}
+ctx.globalAlpha=1;
+// flowing hair ribbons
+for(let i=0;i<7;i++){ctx.strokeStyle=['#ff8ce9','#ffd66f','#9cf6ff','#c58bff'][i%4];ctx.lineWidth=4-i*.25;ctx.beginPath();ctx.moveTo(-13,-7+i*2);ctx.bezierCurveTo(-38,-30+i*8,-53,28-i*9,-82,rand(-18,18));ctx.stroke();}
+// wing-like star fins
+ctx.shadowColor='#8ceeff';ctx.shadowBlur=18;ctx.fillStyle='#6eeaff';ctx.beginPath();ctx.moveTo(-12,-9);ctx.quadraticCurveTo(-43,-45,-61,-30);ctx.quadraticCurveTo(-43,-4,-19,5);ctx.fill();
+ctx.fillStyle='#ff80df';ctx.beginPath();ctx.moveTo(-12,9);ctx.quadraticCurveTo(-43,45,-61,30);ctx.quadraticCurveTo(-43,4,-19,-5);ctx.fill();ctx.shadowBlur=0;
+// body / luminous armor
+let body=ctx.createLinearGradient(-20,-18,27,18);body.addColorStop(0,'#fff4d0');body.addColorStop(.35,'#ff9be9');body.addColorStop(.7,'#9864ff');body.addColorStop(1,'#3de5ff');
+ctx.fillStyle=body;ctx.strokeStyle='#fff0ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-24,0);ctx.quadraticCurveTo(-8,-23,17,-18);ctx.lineTo(34,0);ctx.lineTo(17,18);ctx.quadraticCurveTo(-8,23,-24,0);ctx.fill();ctx.stroke();
+// cockpit gem
+ctx.fillStyle='#8af7ff';ctx.shadowColor='#8af7ff';ctx.shadowBlur=15;ctx.beginPath();ctx.ellipse(9,0,12,7,-.2,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(12,-2,4,2,-.2,0,Math.PI*2);ctx.fill();
+// golden crest and star
+ctx.fillStyle='#ffe6a0';ctx.beginPath();ctx.moveTo(15,-13);ctx.lineTo(22,-27);ctx.lineTo(25,-12);ctx.lineTo(37,-8);ctx.lineTo(23,-4);ctx.closePath();ctx.fill();
+ctx.fillStyle='#fff6c8';ctx.shadowColor='#ffe5a0';ctx.shadowBlur=15;ctx.beginPath();ctx.arc(27,-16,3,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ctx.restore();}
+function asteroid(a){
+let {x,y,r,type,rot}=a;ctx.save();ctx.translate(x,y);ctx.rotate(rot);
+const palette=type===2?['#34305f','#8d35a6','#ed42d8']:type===1?['#4b3456','#c14d31','#ffb13d']:['#343b62','#326b91','#ff8b32'];
+ctx.shadowColor=palette[2];ctx.shadowBlur=type===2?24:17;
+// irregular silhouette
+let pts=[];for(let i=0;i<12;i++){let ang=i*Math.PI/6,rr=r*(.78+((i*7)%5)*.075);pts.push([Math.cos(ang)*rr,Math.sin(ang)*rr]);}
+ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+let rock=ctx.createLinearGradient(-r,-r,r,r);rock.addColorStop(0,palette[1]);rock.addColorStop(.48,palette[0]);rock.addColorStop(1,'#10142f');ctx.fillStyle=rock;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=palette[2];ctx.stroke();ctx.shadowBlur=0;
+// angular luminous magma cracks
+ctx.strokeStyle=palette[2];ctx.lineWidth=Math.max(2,r*.11);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-r*.55,-r*.05);ctx.lineTo(-r*.18,-r*.42);ctx.lineTo(r*.03,-r*.13);ctx.lineTo(r*.43,-r*.29);ctx.stroke();
+ctx.strokeStyle='#9beaff';ctx.lineWidth=Math.max(1.5,r*.055);ctx.beginPath();ctx.moveTo(r*.02,r*.15);ctx.lineTo(r*.35,r*.02);ctx.lineTo(r*.62,r*.17);ctx.stroke();
+// faceted plates
+ctx.fillStyle='#ffffff22';ctx.beginPath();ctx.moveTo(-r*.6,-r*.1);ctx.lineTo(-r*.18,-r*.7);ctx.lineTo(r*.05,-r*.35);ctx.lineTo(-r*.08,-r*.05);ctx.closePath();ctx.fill();
+ctx.fillStyle='#050b2c88';ctx.beginPath();ctx.moveTo(-r*.05,r*.2);ctx.lineTo(r*.48,r*.05);ctx.lineTo(r*.25,r*.55);ctx.lineTo(-r*.2,r*.62);ctx.closePath();ctx.fill();
+// glowing ember particles
+for(let i=0;i<3;i++){ctx.fillStyle=palette[2];ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(rand(-r*.5,r*.5),rand(-r*.5,r*.5),rand(1,2.5),0,Math.PI*2);ctx.fill();}
+ctx.globalAlpha=1;ctx.restore();}
 function burst(x,y,color,n=15){for(let i=0;i<n;i++){let a=rand(0,Math.PI*2),v=rand(40,220);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:rand(.25,.8),color,r:rand(1,4)});}}
 function spawnRock(){let type=Math.random()<.18?2:Math.random()<.48?1:0,r=type===2?rand(27,39):type===1?rand(18,27):rand(11,19);rocks.push({x:W+r,y:rand(30,H-30),r,type,speed:rand(120,190)+wave*13,rot:rand(0,6),spin:rand(-1.8,1.8),hp:type===2?3:type===1?2:1});}
 function shoot(){shots.push({x:hero.x+22,y:hero.y,vx:430,life:1});}
