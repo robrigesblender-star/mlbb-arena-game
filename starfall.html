@@ -5,25 +5,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#100b67">
 <title>STARFALL: ARENA</title>
-<style>
+<style> 
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08064b;color:#fff;font-family:system-ui,Arial,sans-serif;touch-action:none}
-#game{display:block;width:100vw;height:100dvh;background:#100b75;touch-action:none}
-.hud{position:fixed;z-index:2;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 2px 8px #07002c}
-.hud strong{font-size:clamp(18px,4vw,27px);color:#fff2b1}.hud small{display:block;color:#d9d5ff;font-size:10px;letter-spacing:1px}.right{text-align:right}
+#game{position:fixed;inset:0;display:block;width:100vw;height:100dvh;background:#100b75;touch-action:none}
+.hud{position:fixed;z-index:2;top:clamp(8px,2vh,18px);left:clamp(12px,3vw,34px);right:clamp(12px,3vw,34px);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 2px 8px #07002c}
+.hud strong{font-size:clamp(20px,4.4vw,36px);color:#fff2b1}.hud small{display:block;color:#d9d5ff;font-size:clamp(9px,1.3vw,13px);letter-spacing:1px}.right{text-align:right}
 #energy{color:#ff9cf4}#points{color:#fff0a8}
-#special{position:fixed;right:16px;bottom:22px;width:86px;height:86px;border-radius:50%;border:3px solid #ffe0a1;background:radial-gradient(circle at 35% 30%,#fff7a1,#ff7a19 45%,#a80c9d 75%);color:white;font-weight:900;font-size:12px;box-shadow:0 0 25px #ff8a45aa,inset 0 0 12px #fff8;z-index:3;touch-action: manipulation}
+#special{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vh,24px);width:clamp(66px,11vh,100px);height:clamp(66px,11vh,100px);border-radius:50%;border:3px solid #ffe0a1;background:radial-gradient(circle at 35% 30%,#fff7a1,#ff7a19 45%,#a80c9d 75%);color:white;font-weight:900;font-size:clamp(10px,1.5vw,14px);box-shadow:0 0 25px #ff8a45aa,inset 0 0 12px #fff8;z-index:3;touch-action:manipulation}
 #special:disabled{filter:grayscale(1);opacity:.55}
-#overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(#09064a88,#08042add);padding:24px}
-.panel{width:min(440px,100%);text-align:center;padding:25px 22px;border:1px solid #bcaeff88;border-radius:24px;background:linear-gradient(145deg,#21108ddd,#080b4df2);box-shadow:0 0 55px #755bff55}
-h1{margin:0;color:#fff0b7;font-size:clamp(32px,9vw,52px);line-height:1;text-shadow:0 0 24px #f59bff}
-p{color:#e1dcff;font-size:14px;line-height:1.55}
-button.start{border:0;border-radius:14px;padding:15px 30px;background:linear-gradient(110deg,#ffe89b,#ff9d48);color:#28104c;font-weight:1000;font-size:16px;box-shadow:0 5px 0 #9b4d36}
+#overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:linear-gradient(#09064a88,#08042add);padding:18px}
+.panel{width:min(440px,92vw);text-align:center;padding:clamp(16px,3vh,25px) 22px;border:1px solid #bcaeff88;border-radius:24px;background:linear-gradient(145deg,#21108ddd,#080b4df2);box-shadow:0 0 55px #755bff55}
+h1{margin:0;color:#fff0b7;font-size:clamp(32px,8vh,52px);line-height:1;text-shadow:0 0 24px #f59bff}
+p{color:#e1dcff;font-size:clamp(12px,2vh,14px);line-height:1.5}
+button.start{border:0;border-radius:14px;padding:13px 28px;background:linear-gradient(110deg,#ffe89b,#ff9d48);color:#28104c;font-weight:1000;font-size:15px;box-shadow:0 5px 0 #9b4d36}
 .hidden{display:none!important}
 #toast{position:fixed;z-index:3;left:50%;top:22%;transform:translateX(-50%);font-weight:900;color:#fff2b5;text-shadow:0 2px 12px #ff4de8;text-align:center;pointer-events:none}
+#rotate{display:none;position:fixed;inset:0;z-index:10;background:#09064f;color:#fff;place-items:center;text-align:center;padding:30px;font-weight:800}
+#rotate span{font-size:46px;display:block;margin-bottom:12px}
+@media (orientation:portrait){#rotate{display:grid}#overlay,#special,.hud,#toast{visibility:hidden}}
+@media (orientation:landscape){.panel{width:min(440px,70vw)}}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
+<canvas id="game"></canvas>\n<div id="rotate"><div><span>↻</span>Поверни телефон горизонтально<br><small>STARFALL: ARENA рассчитана на широкий экран</small></div></div>
 <div class="hud"><div><small>STARFALL: ARENA</small><strong id="lives">♥ ♥ ♥</strong><small id="wave">WAVE 1</small></div><div class="right"><small>CURRENT POINTS</small><strong id="points">0</strong><small><span id="energy">✦ 0/10</span>　<span id="timer">00:00</span></small></div></div>
 <div id="toast"></div>
 <button id="special" disabled>✦ BLAST<br>0/10</button>
